@@ -28,3 +28,6 @@ venv/
 *.egg-info/
 
 data/istat/
+
+# Database della pipeline (si rigenera con python3 pipeline/db.py)
+data/bergawords.sqlite

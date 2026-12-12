@@ -33,7 +33,7 @@ pipeline/                # script Python della pipeline dati (requirements.txt)
 data/
   comesidice.xlsx        # risposte originali del sondaggio
   varianti.yaml          # regole di accorpamento delle varianti
-  bergawords.sqlite      # database bronze/silver/gold
+  bergawords.sqlite      # database bronze/silver/gold (generato, non versionato)
   *.geojson, *.csv       # confini e popolazione dei comuni
 docs/
   ANALISI.md             # fase 1: analisi dei dati e decisioni
@@ -62,7 +62,7 @@ Seguici su Instagram: [@averageberghemguy](https://www.instagram.com/averageberg
 
 ## Database (bronze / silver / gold)
 
-Tutti i dati stanno in `data/bergawords.sqlite`, un file SQLite apribile con qualsiasi client (es. DB Browser for SQLite, `sqlite3`, pandas). Si rigenera con:
+Tutti i dati stanno in `data/bergawords.sqlite` (escluso dal repository: si genera in locale), un file SQLite apribile con qualsiasi client (es. DB Browser for SQLite, `sqlite3`, pandas). Si rigenera con:
 
 ```bash
 python3 pipeline/db.py          # bronze -> silver -> gold + export JSON
