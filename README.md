@@ -2,44 +2,45 @@
 
 Una webapp interattiva per esplorare le varianti dialettali nella provincia di Bergamo.
 
-## Stack Tecnologico
+Il sito in produzione è deployato su **Vercel** dal branch `master`: ogni push su `master` va online.
 
-- **Astro** - Framework per siti statici
-- **Tailwind CSS** - Styling moderno e responsivo
-- **D3.js** - Visualizzazioni interattive delle mappe
-- **TypeScript** - Type safety
+## Stack
+
+- **Astro** (sito statico) + **Tailwind CSS**
+- **D3.js** per la mappa a esagoni
+- **Python** (`build/`) per la pipeline dati: Excel → SQLite → JSON statici in `public/data/gold/`
 
 ## Sviluppo locale
 
 ```bash
-# Installa le dipendenze
 npm install
-
-# Avvia il server di sviluppo
-npm run dev
-
-# Build per produzione
-npm run build
+npm run dev      # server di sviluppo
+npm run build    # build di produzione in dist/
 ```
 
 ## Struttura del progetto
 
 ```
-src/
-  components/     # Componenti Astro (BergamoMap, WordCard)
-  data/          # Dati delle parole (words.ts)
-  layouts/       # Layout principale
-  pages/         # Pagine (index, [word])
-
-public/
-  data/          # Dati JSON per le mappe
-    bergamo.geojson   # GeoJSON dei 243 comuni
-    words/            # Dati varianti per ogni parola
+src/                 # sito Astro
+  components/        # HexMap, WordCard
+  data/words.ts      # elenco delle parole
+  lib/               # lettura dei dati gold
+  pages/             # index, [word], sitemap, robots, llms.txt
+public/data/         # dati statici letti dal frontend
+  bergamo.geojson    # confini dei 243 comuni
+  gold/              # export generato da build/db.py
+build/               # script Python della pipeline dati
+data/                # dati sorgente e database SQLite
+analisi/             # report, grafici e validazione
+comesidice.xlsx      # risposte originali del sondaggio
+varianti.yaml        # regole di accorpamento delle varianti
+vercel.json          # configurazione Vercel (build, redirect dai vecchi URL)
 ```
 
 ## Deploy
 
-Il progetto è configurato per Vercel. Basta collegare il repository e deployare.
+Vercel builda `master` con `npm run build` e pubblica `dist/` (vedi `vercel.json`).
+Gli altri branch generano solo deploy di anteprima.
 
 ## Crediti
 

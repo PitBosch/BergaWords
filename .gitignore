@@ -20,13 +20,11 @@ dist/
 # Astro
 .astro/
 
-# Python (legacy)
+# Python
 __pycache__/
 *.py[cod]
 .venv/
 venv/
 *.egg-info/
 
-# Hugo (legacy - no longer used)
-resources/_gen/
 data/istat/
