@@ -1,6 +1,6 @@
 # Assegnazioni delle risposte
 
-Generato da `build/normalizza.py` applicando `varianti.yaml`. Per ogni parola: lessema → pronuncia → grafie grezze con il numero di risposte.
+Generato da `pipeline/normalizza.py` applicando `varianti.yaml`. Per ogni parola: lessema → pronuncia → grafie grezze con il numero di risposte.
 
 | Tipo | Risposte |
 |---|---:|

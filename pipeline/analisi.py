@@ -19,7 +19,7 @@ import pandas as pd
 
 from carica import ROOT, carica_risposte
 
-OUT = ROOT / "analisi"
+OUT = ROOT / "docs" / "analisi"
 GEOJSON = ROOT / "data" / "BergamoGiusto.geojson"
 
 # Risposte che citano più forme: "Poia o Galina", "Sia sàss che plòch", "Porsèl/Sunì"
@@ -176,7 +176,7 @@ def main():
                  "top_comuni": per_comune.sort_values(ascending=False).head(10).to_dict(),
                  "parole": {}}
 
-    righe = ["# Proposte di normalizzazione generate da build/analisi.py.",
+    righe = ["# Proposte di normalizzazione generate da pipeline/analisi.py.",
              "# Per ogni parola: canonico -> grafie da unire. Correggi qui e rinomina in varianti.yaml.",
              "# 'multiple' vengono divise tra le varianti citate; 'commenti' finiscono nel tab Commenti;",
              "# 'escluse' non entrano nella stima.", ""]

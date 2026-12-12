@@ -6,11 +6,11 @@
   gold_*    tabelle pronte per il frontend: stime per comune, colori, isoglosse,
             indice delle parole, commenti; esportate anche in public/data/gold/
 
-    python3 build/db.py            # ricostruisce tutto
-    python3 build/db.py silver     # solo un livello (e i successivi)
+    python3 pipeline/db.py            # ricostruisce tutto
+    python3 pipeline/db.py silver     # solo un livello (e i successivi)
 
 Il gold ha due stime: per comune (kernel gaussiano a k vicini sui centroidi + prior di
-Dirichlet) e per esagono H3 (build/esagoni.py, fase 2).
+Dirichlet) e per esagono H3 (pipeline/esagoni.py, fase 2).
 """
 import hashlib
 import json

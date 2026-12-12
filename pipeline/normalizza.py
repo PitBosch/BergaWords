@@ -4,7 +4,7 @@ Ogni risposta diventa una o più righe (parola, comune, lessema, pronuncia, peso
 le risposte multiple si dividono in parti uguali, quelle escluse o di commento
 restano fuori dalla stima. Genera anche analisi/assegnazioni.md per il controllo.
 
-    python3 build/normalizza.py
+    python3 pipeline/normalizza.py
 """
 import re
 import unicodedata
@@ -15,7 +15,7 @@ import yaml
 
 from carica import ROOT, carica_risposte
 
-VARIANTI = ROOT / "varianti.yaml"
+VARIANTI = ROOT / "data" / "varianti.yaml"
 ALTRE = "Altre forme"
 
 ARTICOLI = re.compile(r"^(?:(?:ol|la|il|el|lo|al)\s+|l['’]\s*)", re.I)
@@ -108,7 +108,7 @@ def normalizza(d=None, regole=None):
 
 def report(d, lungo, path):
     righe = ["# Assegnazioni delle risposte", "",
-             "Generato da `build/normalizza.py` applicando `varianti.yaml`. "
+             "Generato da `pipeline/normalizza.py` applicando `varianti.yaml`. "
              "Per ogni parola: lessema → pronuncia → grafie grezze con il numero di risposte.", ""]
     tot = d["tipo"].value_counts()
     righe += ["| Tipo | Risposte |", "|---|---:|"] + [f"| {k} | {v} |" for k, v in tot.items()] + [""]
@@ -136,8 +136,8 @@ def report(d, lungo, path):
 
 def main():
     d, lungo = normalizza()
-    (ROOT / "analisi").mkdir(exist_ok=True)
-    report(d, lungo, ROOT / "analisi" / "assegnazioni.md")
+    (ROOT / "docs" / "analisi").mkdir(parents=True, exist_ok=True)
+    report(d, lungo, ROOT / "docs" / "analisi" / "assegnazioni.md")
     print(d["tipo"].value_counts().to_string())
     print(lungo.groupby("parola").apply(lambda g: g[g.lessema == ALTRE].peso.sum() / g.peso.sum(),
                                         include_groups=False).sort_values().round(3).to_string())

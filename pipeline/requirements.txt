@@ -1,0 +1,13 @@
+# Pipeline dati (python3 pipeline/db.py)
+pandas
+openpyxl
+numpy
+scipy
+pyyaml
+geopandas
+shapely
+h3>=4
+matplotlib
+# Solo per il modello di confronto BYM2 (pipeline/bym2.py, pipeline/validazione.py)
+pymc
+arviz

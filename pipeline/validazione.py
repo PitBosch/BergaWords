@@ -1,7 +1,7 @@
 """Validazione della fase 2: output in analisi/fase2/ (CSV, mappe, risultati.md).
 
-    python3 build/validazione.py            # tutto
-    python3 build/validazione.py semi cv    # solo alcune parti: semi, cv, bym2, mappe, report
+    python3 pipeline/validazione.py            # tutto
+    python3 pipeline/validazione.py semi cv    # solo alcune parti: semi, cv, bym2, mappe, report
 
   semi   la stima cambia se cambiano i seed? (seed 0-9 contro 100-109)
   cv     validazione incrociata a 5 blocchi sulle risposte: punteggio logaritmico per risposta
@@ -29,7 +29,7 @@ from carica import ROOT
 from db import DB, GEOJSON, PARAMETRI, _anelli, _km, slug, stima
 from esagoni import PARAMETRI_H3, Campionatore, griglia, kernel, matrice_risposte
 
-OUT = ROOT / "analisi" / "fase2"
+OUT = ROOT / "docs" / "analisi" / "fase2"
 BLOCCHI = 5
 SEED_CV = 3
 PAROLE_CV_BYM2 = ["Roncola", "Sasso", "Pop Corn", "Libellula"]
@@ -367,7 +367,7 @@ def _md(df):
 
 
 def report(ctx):
-    parti = [f"# Risultati della validazione (fase 2)\n\nGenerato da `python3 build/validazione.py`.\n\n"
+    parti = [f"# Risultati della validazione (fase 2)\n\nGenerato da `python3 pipeline/validazione.py`.\n\n"
              f"Maschera: {ctx.maschera}.\n"]
     if (OUT / "semi.csv").exists():
         parti += ["## Seed\n", _md(pd.read_csv(OUT / "semi.csv")), ""]

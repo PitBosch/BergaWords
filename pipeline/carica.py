@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-XLSX = ROOT / "comesidice.xlsx"
+XLSX = ROOT / "data" / "comesidice.xlsx"
 
 
 def carica_risposte(path=XLSX):

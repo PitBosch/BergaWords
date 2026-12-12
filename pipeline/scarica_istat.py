@@ -1,6 +1,6 @@
 """Scarica in data/istat/ le sezioni di censimento 2021 della Lombardia (shapefile, ~60 MB).
 
-    python3 build/scarica_istat.py
+    python3 pipeline/scarica_istat.py
 
 Richiede che www.istat.it sia raggiungibile. In alternativa si può scaricare a mano R03_21.zip
 dalla pagina "Basi territoriali e variabili censuarie" dell'ISTAT ed estrarne la cartella SHP

@@ -1,6 +1,6 @@
 """Fase 2: stima su griglia H3 (risoluzione 8) e nuove tabelle gold per esagoni.
 
-    python3 build/esagoni.py        # griglia, stima di tutte le parole, export JSON
+    python3 pipeline/esagoni.py        # griglia, stima di tutte le parole, export JSON
 
 Passi:
   1. griglia H3 sulla provincia, divisa in "pezzi" esagono x comune con area e popolazione;

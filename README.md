@@ -8,7 +8,7 @@ Il sito in produzione è deployato su **Vercel** dal branch `master`: ogni push 
 
 - **Astro** (sito statico) + **Tailwind CSS**
 - **D3.js** per la mappa a esagoni
-- **Python** (`build/`) per la pipeline dati: Excel → SQLite → JSON statici in `public/data/gold/`
+- **Python** (`pipeline/`) per la pipeline dati: Excel → SQLite → JSON statici in `public/data/gold/`
 
 ## Sviluppo locale
 
@@ -21,20 +21,31 @@ npm run build    # build di produzione in dist/
 ## Struttura del progetto
 
 ```
-src/                 # sito Astro
-  components/        # HexMap, WordCard
-  data/words.ts      # elenco delle parole
-  lib/               # lettura dei dati gold
-  pages/             # index, [word], sitemap, robots, llms.txt
-public/data/         # dati statici letti dal frontend
-  bergamo.geojson    # confini dei 243 comuni
-  gold/              # export generato da build/db.py
-build/               # script Python della pipeline dati
-data/                # dati sorgente e database SQLite
-analisi/             # report, grafici e validazione
-comesidice.xlsx      # risposte originali del sondaggio
-varianti.yaml        # regole di accorpamento delle varianti
-vercel.json          # configurazione Vercel (build, redirect dai vecchi URL)
+src/                     # sito Astro
+  components/            # HexMap, WordCard
+  data/words.ts          # elenco delle parole
+  lib/                   # lettura dei dati gold
+  pages/                 # index, [word], sitemap, robots, llms.txt
+public/data/             # dati statici letti dal sito
+  bergamo.geojson        # confini dei 243 comuni
+  gold/                  # export generato da pipeline/db.py
+pipeline/                # script Python della pipeline dati (requirements.txt)
+data/
+  comesidice.xlsx        # risposte originali del sondaggio
+  varianti.yaml          # regole di accorpamento delle varianti
+  bergawords.sqlite      # database bronze/silver/gold
+  *.geojson, *.csv       # confini e popolazione dei comuni
+docs/
+  ANALISI.md             # fase 1: analisi dei dati e decisioni
+  VALIDAZIONE.md         # fase 2: metodo e validazione della stima
+  analisi/               # report, grafici e tabelle generati dagli script
+vercel.json              # configurazione Vercel (build, redirect dai vecchi URL)
+```
+
+Per la pipeline Python:
+
+```bash
+pip install -r pipeline/requirements.txt
 ```
 
 ## Deploy
@@ -54,9 +65,9 @@ Seguici su Instagram: [@averageberghemguy](https://www.instagram.com/averageberg
 Tutti i dati stanno in `data/bergawords.sqlite`, un file SQLite apribile con qualsiasi client (es. DB Browser for SQLite, `sqlite3`, pandas). Si rigenera con:
 
 ```bash
-python3 build/db.py          # bronze -> silver -> gold + export JSON
-python3 build/db.py silver   # riparte da silver (es. dopo aver cambiato varianti.yaml)
-python3 build/db.py gold     # solo gold (es. dopo aver cambiato i parametri)
+python3 pipeline/db.py          # bronze -> silver -> gold + export JSON
+python3 pipeline/db.py silver   # riparte da silver (es. dopo aver cambiato varianti.yaml)
+python3 pipeline/db.py gold     # solo gold (es. dopo aver cambiato i parametri)
 ```
 
 | Livello | Tabella | Contenuto |
@@ -64,7 +75,7 @@ python3 build/db.py gold     # solo gold (es. dopo aver cambiato i parametri)
 | bronze | `bronze_risposte` | una riga per risposta, esattamente come nell'Excel (foglio, riga, ora, paese, domanda, risposta) |
 | bronze | `bronze_caricamenti` | file caricato, impronta sha256, data |
 | silver | `silver_risposte` | risposte con comune allineato, parola, tipo (`singola`, `multipla`, `altra`, `esclusa`, `commento`, `duplicato`) |
-| silver | `silver_varianti` | assegnazione a lessema e pronuncia secondo `varianti.yaml`, con peso (le multiple valgono 1/k) |
+| silver | `silver_varianti` | assegnazione a lessema e pronuncia secondo `data/varianti.yaml`, con peso (le multiple valgono 1/k) |
 | silver | `silver_comuni`, `silver_adiacenze` | centroidi e confini in comune dei 243 comuni |
 | gold | `gold_parole` | indice delle parole con divisività (informazione mutua luogo-variante, in bit) |
 | gold | `gold_varianti` | varianti per parola e livello, quota provinciale, colore |
@@ -79,12 +90,12 @@ Il frontend legge l'export statico del gold in `public/data/gold/` (`indice.json
 ### Stima su esagoni (fase 2)
 
 ```bash
-python3 build/esagoni.py        # griglia H3, stima di tutte le parole, export JSON (~3 minuti)
-python3 build/validazione.py    # validazione: seed, validazione incrociata, BYM2, mappe (analisi/fase2/)
-python3 build/scarica_istat.py  # sezioni di censimento ISTAT 2021 in data/istat/ (serve www.istat.it, da lanciare prima di esagoni.py)
+python3 pipeline/esagoni.py        # griglia H3, stima di tutte le parole, export JSON (~3 minuti)
+python3 pipeline/validazione.py    # validazione: seed, validazione incrociata, BYM2, mappe (analisi/fase2/)
+python3 pipeline/scarica_istat.py  # sezioni di censimento ISTAT 2021 in data/istat/ (serve www.istat.it, da lanciare prima di esagoni.py)
 ```
 
-`python3 build/db.py` esegue anche `esagoni.py` dopo il gold per comune. Il metodo e i risultati della validazione sono in `VALIDAZIONE.md`.
+`python3 pipeline/db.py` esegue anche `esagoni.py` dopo il gold per comune. Il metodo e i risultati della validazione sono in `docs/VALIDAZIONE.md`.
 
 | Livello | Tabella | Contenuto |
 |---|---|---|

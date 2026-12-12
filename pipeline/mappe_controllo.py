@@ -1,6 +1,6 @@
 """Mappe statiche di controllo dalle tabelle gold: analisi/controllo_<slug>_<livello>.svg/.png
 
-    python3 build/mappe_controllo.py Roncola:lessema ciabatta:pronuncia Sasso:lessema
+    python3 pipeline/mappe_controllo.py Roncola:lessema ciabatta:pronuncia Sasso:lessema
 """
 import json
 import shutil
@@ -60,7 +60,7 @@ def main():
     with sqlite3.connect(DB) as con:
         for arg in sys.argv[1:]:
             parola, livello = arg.split(":")
-            mappa(con, parola, livello, ROOT / "analisi" / f"controllo_{slug(parola)}_{livello}")
+            mappa(con, parola, livello, ROOT / "docs" / "analisi" / f"controllo_{slug(parola)}_{livello}")
 
 
 if __name__ == "__main__":

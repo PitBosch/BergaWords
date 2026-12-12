@@ -1,8 +1,8 @@
 # VALIDAZIONE — Fase 2
 
-Stima su griglia H3 (`build/esagoni.py`) e sua validazione (`build/validazione.py`). Tabelle complete, generate dallo script, in [`analisi/fase2/risultati.md`](analisi/fase2/risultati.md); dati grezzi nei CSV della stessa cartella.
+Stima su griglia H3 (`pipeline/esagoni.py`) e sua validazione (`pipeline/validazione.py`). Tabelle complete, generate dallo script, in [`analisi/fase2/risultati.md`](analisi/fase2/risultati.md); dati grezzi nei CSV della stessa cartella.
 
-> **Maschera dell'abitato.** Tutti i numeri sono calcolati con le sezioni di censimento ISTAT 2021: 6.466 sezioni abitate su 11.154, 1.102.997 residenti (`python3 build/scarica_istat.py`). Dentro ogni comune le risposte cadono dove la gente abita davvero, e boschi e cime restano vuoti.
+> **Maschera dell'abitato.** Tutti i numeri sono calcolati con le sezioni di censimento ISTAT 2021: 6.466 sezioni abitate su 11.154, 1.102.997 residenti (`python3 pipeline/scarica_istat.py`). Dentro ogni comune le risposte cadono dove la gente abita davvero, e boschi e cime restano vuoti.
 
 ## 1. Metodo
 
@@ -59,7 +59,7 @@ Mappa della stabilità per l'Asso di Coppe: [`esagoni_l-asso-di-coppe_lessema_st
 
 ## 4. Confronto con il modello BYM2
 
-`build/bym2.py`: logit multinomiale per comune con effetti spaziali BYM2, cioè un campo ICAR sul grafo delle adiacenze più un rumore indipendente, riscalati con il fattore di Riebler (s = 0,45). Stimato con NUTS in PyMC: 2 catene da 400 campioni, 0 divergenze su tutte le 29 parole. Le varianti sotto il 2% sono unite in un'unica categoria.
+`pipeline/bym2.py`: logit multinomiale per comune con effetti spaziali BYM2, cioè un campo ICAR sul grafo delle adiacenze più un rumore indipendente, riscalati con il fattore di Riebler (s = 0,45). Stimato con NUTS in PyMC: 2 catene da 400 campioni, 0 divergenze su tutte le 29 parole. Le varianti sotto il 2% sono unite in un'unica categoria.
 
 **Le due stime concordano.** Su 29 parole, la variante dominante per comune è la stessa per il 94% della popolazione in media (minimo 80%, per Pop Corn). La differenza media tra le distribuzioni è di 0,07 e la correlazione tra le probabilità è di 0,98. Le divergenze stanno nelle stesse zone che il kernel mostra sbiadite: l'alta Val Brembana e i comuni con 1–3 risposte.
 

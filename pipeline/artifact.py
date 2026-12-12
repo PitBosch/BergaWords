@@ -1,6 +1,6 @@
 """Copia dist/ in una cartella pubblicabile come Artifact su claude.ai: percorsi relativi, pagine piatte.
 
-    npx astro build && python3 build/artifact.py dist <cartella>
+    npx astro build && python3 pipeline/artifact.py dist <cartella>
 
 La pagina iniziale perde doctype/head/body (li aggiunge la piattaforma), le pagine delle parole
 diventano <slug>.html accanto a lei, _astro/ diventa risorse/ (i nomi con "_" sono riservati)."""

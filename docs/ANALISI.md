@@ -1,10 +1,10 @@
 # ANALISI — Fase 1
 
-Generato da `python3 build/analisi.py` (output in `analisi/`). Questa fase si ferma qui: servono le tue decisioni (in fondo) prima della pipeline statistica.
+Generato da `python3 pipeline/analisi.py` (output in `analisi/`). Questa fase si ferma qui: servono le tue decisioni (in fondo) prima della pipeline statistica.
 
 ## 1. Cosa c'è nei dati
 
-Fonte unica: `comesidice.xlsx`, 29 fogli "Risposte del modulo N", uno per parola (Google Form). Ogni foglio ha 3 colonne:
+Fonte unica: `data/comesidice.xlsx`, 29 fogli "Risposte del modulo N", uno per parola (Google Form). Ogni foglio ha 3 colonne:
 
 | Colonna nel file | Campo nella pipeline | Note |
 |---|---|---|
@@ -68,7 +68,7 @@ Dettaglio per comune e parola: `analisi/copertura_per_parola.csv`.
 | Libellula | 496 | 159 | 213 | 22 | becaöcc (388), scanaöcc (78), Caaöcc (13) | 12 (15) | 0 | 1 | 1 |
 | Pop Corn | 485 | 162 | 209 | 56 | s-cioparöle (151), méche (131), culumbine (72), s-ciuparöle (38), colombine (21), culumbele (9), colombele (5) | 44 (54) | 0 | 0 | 4 |
 
-L'elenco completo, forma per forma con i conteggi, è in **`analisi/varianti_proposte.yaml`**: è la bozza di `varianti.yaml` da correggere.
+L'elenco completo, forma per forma con i conteggi, è in **`analisi/varianti_proposte.yaml`**: è la bozza di `data/varianti.yaml` da correggere.
 
 ## 4. Anomalie
 
@@ -111,7 +111,7 @@ Regole applicate automaticamente nella bozza (da confermare):
 | coperchio | Coèrcc (1343) / Cuèrcc (38) | o/u |
 | l'Asso di Ori | ol borla / la bola / la burlina | genere, forma |
 
-**Proposta**: in `varianti.yaml` ogni forma ha due livelli, `lessema` (famiglia di parole: tutte le forme di *scossàl* insieme) e `pronuncia` (scossàl, scussàl, scossalina…). La mappa di default colora per lessema, con 2–5 categorie leggibili come nel NYT; un interruttore "mostra pronunce" usa il livello fine, che è dove stanno le isoglosse più interessanti (o/u, sibra/sébra/söbra). Così nessuna informazione si perde.
+**Proposta**: in `data/varianti.yaml` ogni forma ha due livelli, `lessema` (famiglia di parole: tutte le forme di *scossàl* insieme) e `pronuncia` (scossàl, scussàl, scossalina…). La mappa di default colora per lessema, con 2–5 categorie leggibili come nel NYT; un interruttore "mostra pronunce" usa il livello fine, che è dove stanno le isoglosse più interessanti (o/u, sibra/sébra/söbra). Così nessuna informazione si perde.
 
 ## 6. Parametri proposti per la fase 2
 
@@ -146,8 +146,8 @@ Regole applicate automaticamente nella bozza (da confermare):
 
 ## 9. Decisioni prese (20/10/2026)
 
-- **D1** Approvato il modello a due livelli. `varianti.yaml` ora contiene le regole (lessema → pronuncia → regex) e `build/normalizza.py` le applica. Il controllo, forma per forma, è in `analisi/assegnazioni.md`. In "Altre forme" resta lo 0,3% delle risposte (114).
-- **D2** Approvato: ö resta separata da o quando distingue pronunce diverse (söbra/sébra/sibra), ed è unita quando è solo una grafia diversa dello stesso suono (cula/cüla, Mugnaga/Mügnaga). È il comportamento già in uso: ö e ü restano distinte nella chiave e `varianti.yaml` accorpa le grafie a livello di pronuncia.
+- **D1** Approvato il modello a due livelli. `data/varianti.yaml` ora contiene le regole (lessema → pronuncia → regex) e `pipeline/normalizza.py` le applica. Il controllo, forma per forma, è in `analisi/assegnazioni.md`. In "Altre forme" resta lo 0,3% delle risposte (114).
+- **D2** Approvato: ö resta separata da o quando distingue pronunce diverse (söbra/sébra/sibra), ed è unita quando è solo una grafia diversa dello stesso suono (cula/cüla, Mugnaga/Mügnaga). È il comportamento già in uso: ö e ü restano distinte nella chiave e `data/varianti.yaml` accorpa le grafie a livello di pronuncia.
 - **D3** Escluse le risposte in italiano e quelle volgari senza motivo, più le battute (214 in tutto). Bresà resta: è una forma dialettale vera, anche se ironica.
 - **D4** `l'ass de ori/coppe/bastù/spade` resta come variante.
 - **D5** Fradicio e Bagnato restano due mappe distinte.

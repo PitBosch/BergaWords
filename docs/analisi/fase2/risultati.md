@@ -1,6 +1,6 @@
 # Risultati della validazione (fase 2)
 
-Generato da `python3 build/validazione.py`.
+Generato da `python3 pipeline/validazione.py`.
 
 Maschera: sezioni di censimento ISTAT con popolazione > 0.
 
