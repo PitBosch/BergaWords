@@ -39,6 +39,7 @@ docs/
   ANALISI.md             # fase 1: analisi dei dati e decisioni
   VALIDAZIONE.md         # fase 2: metodo e validazione della stima
   analisi/               # report, grafici e tabelle generati dagli script
+analysis/                # spazio di lavoro per verificare le analisi a mano
 vercel.json              # configurazione Vercel (build, redirect dai vecchi URL)
 ```
 
